@@ -2,9 +2,15 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#20243c;font:14px/1.6 "Microsoft Yahei",sans-serif}header,section,article,dialog{background:white;border:1px solid #e6e7ef;border-radius:19px;padding:19px}header{border-radius:0;padding:14px 4%}main,header>div{max-width:1370px;margin:auto;display:flex;gap:22px}header>div,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}main{padding:24px 3%}aside{width:314px;flex-shrink:0}section{margin-bottom:15px}b{font-size:16px}button,a,input,textarea{font:inherit;color:inherit;border:0;border-radius:10px;padding:8px 12px;background:#f3f4fa;text-decoration:none}button,a{cursor:pointer;display:inline-block}button:hover,a:hover{box-shadow:0 0 0 2px #b7bcff}.on,.go{color:white;background:#5456e9}small,footer{color:#737992;font-size:12px}h1{font-size:29px;margin:6px 0}p{margin:8px 0 14px;color:#646b83}#hero{padding:24px 28px;background:linear-gradient(112deg,#e6eaff,#f1edff 70%,#dedbff);position:relative;overflow:hidden}svg{position:absolute;right:2%;top:0;height:100%;width:30%}#hero input{width:65%;background:white;padding:12px 16px;position:relative}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:14px}article{display:flex;flex-direction:column}article p{flex:1}article small{overflow-wrap:anywhere}i{font: bold 23px/44px Arial;text-align:center;display:inline-block;width:44px;border-radius:14px;color:#4642a2;margin-right:10px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}nav button:not(.on){background:transparent}#clock{font:bold 52px/1.5 monospace;letter-spacing:-3px}textarea,input{width:100%;resize:vertical;min-width:0}aside input[type=checkbox]{width:auto;accent-color:#5456e9}label{flex:1;overflow-wrap:anywhere}form{display:flex;gap:5px;margin-top:10px}dialog{width:min(480px,95%);color:inherit}dialog::backdrop{background:#19183766}#answer{white-space:pre-wrap;overflow-wrap:anywhere}footer{padding:15px 0}summary{cursor:pointer;margin:10px 0}#msg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20243c;color:white;border-radius:10px;padding:10px 20px}#msg:empty{display:none}
 @media(max-width:850px){main{display:block}aside{width:100%}svg{display:none}#hero input{width:100%}header>div{gap:6px}h1{font-size:24px}}
-</style>
+#radar{background:linear-gradient(125deg,#1b2142,#30346a);color:white;padding:23px}#radar small,#radar p{color:#c8ceee}#radar a,#radar button{font-size:13px;padding:6px 10px;color:white;background:#ffffff14;margin:2px}#radar .on,#radar .go{background:#6964ed}#radar summary{color:#ffe1b4}#hits>div{border-top:1px solid #ffffff26;padding:12px 0}#hits p{margin:3px 0;font-size:13px}#hits b{overflow-wrap:anywhere}#radar h1{margin-top:10px}#hits strong{color:#ffc582}#radar a:hover{background:#525890}</style>
 <header><div><b><span class=go style="border-radius:11px;padding:7px 10px">✦</span>　豆包 Skills 工作台</b><div><a href=https://skills.sh/trending target=_blank>24h 热榜 ↗</a> <button class=go onclick="ask()">✧ 提问</button></div></div></header>
 <main><div style="flex:1;min-width:0">
+<section id=radar>
+<div class=row><strong style="color:#ffd798">●　跨平台热榜　 /　SKILLS RADAR</strong><small>12 月 21 日精选</small></div>
+<h1>哪些 Skills 正在被热议？</h1>
+<nav id=channels></nav><div id=hits></div>
+<details open><summary>追踪更多平台 · 打开站内搜索</summary><div id=more></div></details>
+<small>精选按近期讨论与演示价值排序。票数属于整篇帖子，播放量属于单条视频，安装量为累计快照。搜索入口不计为上榜证据。</small></section>
 <section id=hero><svg viewBox="0 0 220 180"><defs><linearGradient id=g x2="1" y2="1"><stop stop-color="#979aff"/><stop offset="1" stop-color="#4940d9"/></linearGradient></defs><g transform="rotate(-18 110 90)"><ellipse cx="110" cy="90" rx="105" ry="41" fill="none" stroke="white" stroke-width="2"/><rect x="58" y="45" width="100" height="100" rx="29" fill="#4235ac"/><rect x="58" y="36" width="100" height="100" rx="29" fill="url(#g)"/><path fill="white" d="M108 51Q112 82 144 86Q112 90 108 121Q104 90 72 86Q104 82 108 51"/></g><circle cx="179" cy="33" r="11" fill="#ffb84b"/><circle cx="33" cy="146" r="8" fill="#8876fa"/></svg>
 <strong style="color:#5555cc;letter-spacing:2px">SKILL EXPLORER</strong><h1>今天想让豆包做什么？</h1><p>从一件小事开始，试试新技能。</p><input type=search id=q placeholder="搜索技能、用途或作者，例如 视频 / Excel" oninput="draw()"></section>
 <div class=row><b>技能发现 <small id=count></small></b><small>Skills.sh · 2026.12.21 精选快照</small></div><nav id=filters></nav>
@@ -24,6 +30,35 @@ const data=[
 ['动态字幕','remotion-captions','remotion-dev/skills','视频','CC','累计 #142','把我的英文 SRT 字幕做成逐句高亮的视频字幕。'],
 ['幻灯片视频','slideshow','heygen-com/hyperframes','视频','▧','累计 #123','把五张旅行照片做成带转场和标题的幻灯片。'],
 ...['Excel 表格|xlsx|合并三个月的销售数据，按产品统计并绘制趋势图。','PPT 演示|pptx|把这篇文章整理成六页演示文稿，附讲稿。','PDF 提取|pdf|提取报告中的表格，保留页码并导出 CSV。','Word 排版|docx|把会议记录整理成带标题和行动清单的 Word 文档。','技能制作|skill-creator|把我的公众号写作流程整理成可复用的自定义技能。','生成艺术|algorithmic-art|用 p5.js 制作可调色的粒子星空互动网页。'].map((v,i)=>{let [a,b,c]=v.split('|');return [a,b,'anthropics/skills',i<4?'办公':'创意','XPDF✧❉'[i],'实用精选',c]})]
+data.push(['界面精修','impeccable','pbakaus/impeccable','网页','✧','Reddit 周选','检查我的导航页，找出拥挤、对比度低和排版重复的区域。'],['极简开发','ponytail','DietrichGebert/ponytail','效率','P','Reddit 周选','在不修改文件的前提下，找出可用浏览器原生功能替代的依赖。'],['界面设计系统','ui-ux-pro-max','nextlevelbuilder/ui-ux-pro-max-skill','网页','U','Reddit 周选','为外刊阅读工作台设计字号、配色和移动端布局。'])
+const reddit='https://www.reddit.com/r/ClaudeAI/comments/1yoabwj/my_favorite_claude_skills_this_week_drop_yours_in/',pick=['Reddit · 12/19 合集 +225 票',reddit],
+hot=[
+[2,'HyperFrames','把一篇外刊变成竖屏短片，适合录制从提示词到成片的全过程。','200 万',pick,['B站 · 6/14 教程 7,554 播放','https://www.bilibili.com/video/BV17WJx6HESW/']],
+[13,'Impeccable','现场改造一个 AI 味浓的网页，对比改版前后的排版。','50.33 万',pick],
+[14,'Ponytail','让 AI 先找最省事的解法，看看一个需求可以少写多少代码。','17.86 万',pick],
+[15,'UI UX Pro Max','给同一个网站换三套设计风格，做一期观众投票。','52.65 万',pick],
+[1,'Remotion','历史热门教程 · 用代码控制字幕、镜头与动画节奏。','110 万',['YouTube · 5/27 教程 26.6 万播放','https://www.youtube.com/watch?v=oWkUwno6b0E'],['B站 · 1/29 演示 1.2 万播放','https://www.bilibili.com/video/BV1d66FB4Exq/']]]
+const link=(label,url)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>'
+const sources=['跨平台精选','Reddit','B站','YouTube','Skills.sh','GitHub 新作','HN 热帖']
+let run=0
+function radar(k=0){
+let id=++run
+channels.innerHTML=sources.map((x,i)=>'<button class="'+(i==k?'on':'')+'" onclick="radar('+i+')">'+x+'</button>').join('')
+if(k>=5){live(k,id);return}
+let rows=hot.filter(r=>!k||k==4||r.slice(4).some(x=>x[0].startsWith(sources[k])))
+if(k==4)rows.sort((a,b)=>parseFloat(b[3])-parseFloat(a[3]))
+hits.innerHTML=rows.map(([i,name,why,n,...proof],j)=>'<div><div class=row><b><strong>0'+(j+1)+'</strong>　'+name+'</b><div>'+link('GitHub','https://github.com/'+data[i][2])+'<button class=go onclick="install('+i+')">安装指南</button><button onclick="add(\'实测 '+name+'\')">＋ 待办</button></div></div><p>'+why+'</p>'+proof.map(x=>link(...x)).join('')+link('Skills.sh · '+n+' 安装','https://skills.sh/'+data[i][2].toLowerCase()+'/'+data[i][1])+'</div>').join('')}
+async function live(k,id){
+let gh=k==5,day=new Date(Date.now()-7*86400000),query='skills in:name,description "agent" created:>'+day.toISOString().slice(0,10)+' stars:>9',url=gh?'https://api.github.com/search/repositories?q='+encodeURIComponent(query)+'&sort=stars&per_page=8':'https://hn.algolia.com/api/v1/search?tags=story&query=skills&numericFilters=points%3E9,created_at_i%3E'+Math.floor(+day/1000)
+hits.textContent='正在获取最近 7 天的数据…'
+try{let res=await fetch(url,{signal:AbortSignal.timeout(8500)});if(!res.ok)throw Error();let json=await res.json();if(id!=run)return
+hits.textContent=(gh?'近 7 天创建 · 按累计 Star 排序':'Hacker News · 近 7 天按得分排序')+' · 关键词候选，尚未审核'
+let rows=gh?json.items:json.hits.sort((a,b)=>b.points-a.points).slice(0,8)
+if(!rows.length)hits.append(' · 暂无符合条件的结果')
+rows.forEach(x=>{let d=document.createElement('div'),a=document.createElement('a');a.textContent=(gh?'★ '+x.stargazers_count+'　'+x.full_name:x.points+' 分　'+x.title)+' ↗';a.href=gh?'https://github.com/'+x.full_name:'https://news.ycombinator.com/item?id='+x.objectID;a.rel='noopener noreferrer';a.target='_blank';d.append(a);let p=document.createElement('p');p.textContent=x.created_at.slice(0,10)+' · '+(gh?(x.description||''):x.num_comments+' 条评论');d.append(p);hits.append(d)})
+}catch{if(id==run)hits.innerHTML='暂时无法读取数据。'+link('查看原站',gh?'https://github.com/search?type=repositories&q='+encodeURIComponent(query):'https://hn.algolia.com/?query=skills&dateRange=last7d')}}
+more.innerHTML=Object.entries({'X 热门':'https://x.com/search?q=AI%20skills%20min_faves%3A500&f=top','抖音':'https://www.douyin.com/search/AI%20Skills','小红书':'https://www.xiaohongshu.com/search_result?keyword=AI%20Skills','B站':'https://search.bilibili.com/all?keyword=AI%20Skills','YouTube':'https://www.youtube.com/results?search_query=AI+agent+skills','Reddit':'https://www.reddit.com/r/ClaudeAI/search/?q=skills&sort=top&t=week','GitHub 周榜':'https://github.com/trending?since=weekly','Skills.sh 24h':'https://skills.sh/trending'}).map(x=>link(...x)).join('')
+radar()
 let s={fav:[],done:[],tasks:[],left:1500},tab='全部',timeout
 try{Object.assign(s,JSON.parse(localStorage.doubaoDesk||'{}'))}catch{}
 function save(){try{localStorage.doubaoDesk=JSON.stringify(s)}catch{statusNote.textContent='无法保存，请导出'}}
