@@ -213,4 +213,4 @@ function removeExtra(key,rid){if(!confirm('确定删除这条记录？'))return;
 function exportCSV(){const rows=[['日期','类型','说明','业务方向','金额','收入性质'],...db.transactions.map(t=>[t.date,t.type,t.title,dirName(t.direction),t.amount,t.incomeType||''])];const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='wealth-journey-ledger.csv';a.click();URL.revokeObjectURL(a.href)}
 function resetData(){if(confirm('确定清空本浏览器的全部记录？建议先导出备份。')){localStorage.removeItem(KEY);db=structuredClone(seed);persist()}}
 renderAll();
-</script></body></html>
+</script><!-- Deploy trigger: gaming and health modules included. --></body></html>
