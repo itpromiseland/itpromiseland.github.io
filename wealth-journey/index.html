@@ -25,6 +25,25 @@
 <header class="top"><div><div class="eyebrow">PERSONAL BUSINESS OS / 2026</div><h1 id="pageTitle">财富与经营总览</h1></div><div class="top-actions"><button class="btn" onclick="openQuick()">＋ 快速记录</button><button class="btn primary" onclick="openModal('journal')">记下今天</button></div></header>
 
 <section class="page active" id="page-overview">
+<div class="card" style="margin-bottom:17px;border:1px solid #f1d98b;background:linear-gradient(115deg,#fffdf5,#fff);">
+ <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+  <div><div class="eyebrow gold">BUILD ASSETS, NOT JUST INCOME</div><h2 style="font-size:20px;margin:5px 0 4px">提醒自己：持续构建五大复利资产</h2><p style="margin:0;color:#778396;font-size:12px">每天做的事，不只为了今天赚钱，也要留下明天还能持续创造价值的资产。</p></div>
+  <span class="pill gold">长期主义 · 每日提醒</span>
+ </div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-top:17px">
+  <div style="padding:13px;background:#f1f7ff;border-radius:11px"><div style="font-size:20px">🧰</div><b>产品类资产</b><div class="item-sub">工具 / 系统</div><div style="font-size:11px;margin-top:7px;color:#526178">把能力做成可重复使用、可持续交付的产品。</div></div>
+  <div style="padding:13px;background:#f1f7ff;border-radius:11px"><div style="font-size:20px">🏆</div><b>案例型资产</b><div class="item-sub">成功模板</div><div style="font-size:11px;margin-top:7px;color:#526178">沉淀真实案例、作品和可复用的成功经验。</div></div>
+  <div style="padding:13px;background:#f1f7ff;border-radius:11px"><div style="font-size:20px">📣</div><b>渠道类资产</b><div class="item-sub">公域 / 私域</div><div style="font-size:11px;margin-top:7px;color:#526178">积累受众、订阅者、社群和稳定触达渠道。</div></div>
+  <div style="padding:13px;background:#f1f7ff;border-radius:11px"><div style="font-size:20px">🧠</div><b>认知类资产</b><div class="item-sub">底层思维</div><div style="font-size:11px;margin-top:7px;color:#526178">形成判断力、行业理解和持续发现机会的能力。</div></div>
+  <div style="padding:13px;background:#f1f7ff;border-radius:11px"><div style="font-size:20px">🗺️</div><b>方法类资产</b><div class="item-sub">SOP / 流程</div><div style="font-size:11px;margin-top:7px;color:#526178">把重复工作流程化、标准化，逐步减少人工依赖。</div></div>
+ </div>
+ <div style="margin-top:16px;padding:14px 16px;background:#172943;color:white;border-radius:11px;font-size:16px;font-weight:700;text-align:center">“资产，就是你可以完全不在场，但它依然在为你生钱的系统。”</div>
+ <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:13px">
+  <span style="font-size:11px;color:#778396">每日自问：</span><b style="font-size:12px">今天做的事情，留下了哪一种可以复利的资产？</b>
+  <button class="btn small" onclick="openModal('journal')">记录今天积累的资产</button>
+ </div>
+</div>
+
 <div class="card hero"><div><div class="eyebrow muted">MY WEALTH JOURNEY</div><h2>把今天的行动，变成未来的事业。</h2><div class="muted">从内容创作、产品验证到主营业务，持续积累自己的商业资产。</div><div style="margin-top:20px"><div class="muted" style="font-size:11px">月被动收入目标进度</div><div class="goal-row"><div class="progress"><span id="heroProgress" style="width:0%"></span></div><b id="heroPct">0%</b></div><div class="muted" style="font-size:11px;margin-top:7px">目标 <b id="heroGoal">¥5,000</b> / 月</div></div></div><div class="hero-side"><div class="muted" style="font-size:11px">当前月被动收入</div><div class="hero-number" id="heroPassive">¥0</div><div class="muted" style="font-size:11px">持续性收入才是长期事业的底盘</div><div class="mini-grid" style="margin-top:17px"><div class="mini"><span>累计净收益</span><b id="heroNet">¥0</b></div><div class="mini"><span>经营行动</span><b id="heroActions">0 天</b></div></div></div></div>
 <div class="grid stats"><div class="card"><div class="stat-label">本月收入</div><div class="stat-value green" id="sIncome">¥0</div><div class="stat-note">已记录的实际收入</div></div><div class="card"><div class="stat-label">本月支出</div><div class="stat-value red" id="sExpense">¥0</div><div class="stat-note">工具、推广与运营成本</div></div><div class="card"><div class="stat-label">本月经营结余</div><div class="stat-value" id="sProfit">¥0</div><div class="stat-note">收入减支出</div></div><div class="card"><div class="stat-label">在运营业务方向</div><div class="stat-value blue" id="sDirections">0</div><div class="stat-note">探索、验证或重点发展</div></div></div>
 <div class="grid cols"><div class="card"><div class="section-head" style="margin-top:0"><div><h2>业务方向组合</h2><p>从机会探索走向主营业务</p></div><button class="linkbtn" onclick="go('directions')">管理方向 →</button></div><div id="overviewDirections" class="list"></div></div><div class="card"><div class="section-head" style="margin-top:0"><div><h2>最近的经营行动</h2><p>持续行动比短期爆发更重要</p></div><button class="linkbtn" onclick="go('journal')">全部记录 →</button></div><div id="overviewJournal" class="list"></div></div></div>
