@@ -137,7 +137,9 @@ const seed={
  {id:'d2',name:'AI 产品与 SaaS',description:'将高频需求做成可重复销售的软件产品',customer:'有明确效率需求的个人与小团队',offer:'在线工具、订阅软件',model:'月费 / 年费',stage:'探索中',score:0,next:'挑选一个真实痛点做最小可用产品',status:'active'},
  {id:'d3',name:'数字产品与知识服务',description:'外刊阅读、词汇卡片、AI 资料与知识产品',customer:'学习者与 AI 工具使用者',offer:'数字资料、模板、会员',model:'单次购买 / 会员',stage:'探索中',score:0,next:'验证首个付费数字产品',status:'active'},
  {id:'d4',name:'副业信息与商业情报',description:'副业项目研究、商机雷达与信息服务',customer:'寻找副业机会的个人创业者',offer:'数据库、研究报告、社群',model:'会员 / 订阅 / 服务',stage:'探索中',score:0,next:'先验证用户愿意为哪类信息付费',status:'active'},
- {id:'d5',name:'海外流量与联盟营销',description:'英文内容、海外短剧 CPS 与跨境流量',customer:'海外内容消费者与产品用户',offer:'内容推荐、联盟产品',model:'CPS / CPA',stage:'探索中',score:0,next:'用小预算跑通流量到转化链路',status:'active'}
+ {id:'d5',name:'海外流量与联盟营销',description:'英文内容、海外短剧 CPS 与跨境流量',customer:'海外内容消费者与产品用户',offer:'内容推荐、联盟产品',model:'CPS / CPA',stage:'探索中',score:0,next:'用小预算跑通流量到转化链路',status:'active'},
+ {id:'d6',name:'游戏搬砖与虚拟经济',description:'通过游戏内资源采集、生产、交易等方式验证可持续净收益',customer:'游戏玩家与虚拟物品需求方',offer:'游戏内资源与服务（遵守游戏规则）',model:'游戏内交易 / 合规服务',stage:'探索中',score:0,next:'记录投入时长、真实到账、点卡与交易成本，验证有效时薪',status:'active'},
+ {id:'d7',name:'游戏自媒体与内容商业化',description:'围绕游戏攻略、实测、搬砖过程、版本资讯持续创作内容',customer:'目标游戏玩家与泛游戏受众',offer:'视频、图文、攻略、直播与社群',model:'平台分成 / 商单 / 直播 / 会员 / 联盟',stage:'探索中',score:0,next:'确定一个细分游戏定位，连续发布并复盘数据',status:'active'}
  ],
  projects:[],journal:[],transactions:[],reviews:[],
  milestones:[
@@ -148,7 +150,7 @@ const seed={
  {id:'m5',name:'主营业务稳定经营',detail:'形成稳定获客、交付与复购机制',done:false}
  ]};
 let db=load();
-function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');return {...seed,...saved,gameLogs:saved.gameLogs||[],gamePosts:saved.gamePosts||[],healthLogs:saved.healthLogs||[],healthGoal:saved.healthGoal||''}}catch(e){return structuredClone(seed)}}
+function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');const directions=[...(saved.directions||seed.directions)];for(const d of seed.directions){if(!directions.some(x=>x.id===d.id))directions.push(d)}return {...seed,...saved,directions,gameLogs:saved.gameLogs||[],gamePosts:saved.gamePosts||[],healthLogs:saved.healthLogs||[],healthGoal:saved.healthGoal||''}}catch(e){return structuredClone(seed)}}
 function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function money(n){return '¥'+Number(n||0).toLocaleString('zh-CN',{maximumFractionDigits:2})}
